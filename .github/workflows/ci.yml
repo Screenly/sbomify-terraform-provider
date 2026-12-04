@@ -22,5 +22,6 @@ jobs:
           go-version-file: go.mod
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
       # Builds sbomify master from source, seeds a workspace and runs the acceptance tests against it.
       - run: scripts/run-acceptance-tests.sh sbomify
